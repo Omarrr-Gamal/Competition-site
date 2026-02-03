@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Management - EduComp</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="../../css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <h5 class="px-3 mb-3">EduComp</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.html">
+                                <i class="bi bi-house-door me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="setup.html">
+                                <i class="bi bi-gear me-2"></i>Competition Setup
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="team-management.html">
+                                <i class="bi bi-people me-2"></i>Team Management
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="judge-management.html">
+                                <i class="bi bi-person-check me-2"></i>Judge Management
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="rubrics.html">
+                                <i class="bi bi-clipboard-data me-2"></i>Rubrics
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="results.html">
+                                <i class="bi bi-trophy me-2"></i>Results & Ranking
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="certificates.html">
+                                <i class="bi bi-award me-2"></i>Certificates
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../../index.html">
+                                <i class="bi bi-box-arrow-right me-2"></i>Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <div
+                    class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Team Management</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <button type="button" class="btn btn-sm btn-outline-secondary me-2" id="themeToggle">
+                            <i class="bi bi-moon-stars"></i> Toggle Theme
+                        </button>
+                        <button type="button" class="btn btn-sm btn-primary" onclick="exportTeams()">
+                            <i class="bi bi-download me-1"></i>Export
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters and Search -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" id="searchTeams" placeholder="Search teams...">
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="filterStatus">
+                                    <option value="">All Status</option>
+                                    <option value="pending">Pending Approval</option>
+                                    <option value="approved">Approved</option>
+                                    <option value="rejected">Rejected</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="filterCategory">
+                                    <option value="">All Categories</option>
+                                    <option value="technology">Technology</option>
+                                    <option value="science">Science</option>
+                                    <option value="social-impact">Social Impact</option>
+                                    <option value="engineering">Engineering</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-outline-secondary w-100" onclick="clearFilters()">Clear
+                                    Filters</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teams Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">Registered Teams (24 total)</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="teamsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Team Name</th>
+                                        <th>School</th>
+                                        <th>Category</th>
+                                        <th>Members</th>
+                                        <th>Status</th>
+                                        <th>Registration Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Tech Innovators</td>
+                                        <td>High School A</td>
+                                        <td>Technology</td>
+                                        <td>4</td>
+                                        <td><span class="badge bg-success">Approved</span></td>
+                                        <td>March 5, 2024</td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm">
+                                                <button class="btn btn-outline-primary"
+                                                    onclick="viewTeam(1)">View</button>
+                                                <button class="btn btn-outline-success"
+                                                    onclick="approveTeam(1)">Approve</button>
+                                                <button class="btn btn-outline-danger"
+                                                    onclick="rejectTeam(1)">Reject</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Code Masters</td>
+                                        <td>High School B</td>
+                                        <td>Science</td>
+                                        <td>3</td>
+                                        <td><span class="badge bg-warning">Pending</span></td>
+                                        <td>March 8, 2024</td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm">
+                                                <button class="btn btn-outline-primary"
+                                                    onclick="viewTeam(2)">View</button>
+                                                <button class="btn btn-outline-success"
+                                                    onclick="approveTeam(2)">Approve</button>
+                                                <button class="btn btn-outline-danger"
+                                                    onclick="rejectTeam(2)">Reject</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Future Engineers</td>
+                                        <td>High School C</td>
+                                        <td>Engineering</td>
+                                        <td>5</td>
+                                        <td><span class="badge bg-success">Approved</span></td>
+                                        <td>March 3, 2024</td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm">
+                                                <button class="btn btn-outline-primary"
+                                                    onclick="viewTeam(3)">View</button>
+                                                <button class="btn btn-outline-success"
+                                                    onclick="approveTeam(3)">Approve</button>
+                                                <button class="btn btn-outline-danger"
+                                                    onclick="rejectTeam(3)">Reject</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Innovate Now</td>
+                                        <td>High School D</td>
+                                        <td>Social Impact</td>
+                                        <td>4</td>
+                                        <td><span class="badge bg-danger">Rejected</span></td>
+                                        <td>March 10, 2024</td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm">
+                                                <button class="btn btn-outline-primary"
+                                                    onclick="viewTeam(4)">View</button>
+                                                <button class="btn btn-outline-success"
+                                                    onclick="approveTeam(4)">Approve</button>
+                                                <button class="btn btn-outline-warning"
+                                                    onclick="reconsiderTeam(4)">Reconsider</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Green Solutions</td>
+                                        <td>High School E</td>
+                                        <td>Science</td>
+                                        <td>3</td>
+                                        <td><span class="badge bg-success">Approved</span></td>
+                                        <td>March 7, 2024</td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm">
+                                                <button class="btn btn-outline-primary"
+                                                    onclick="viewTeam(5)">View</button>
+                                                <button class="btn btn-outline-success"
+                                                    onclick="approveTeam(5)">Approve</button>
+                                                <button class="btn btn-outline-danger"
+                                                    onclick="rejectTeam(5)">Reject</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pagination -->
+                        <nav aria-label="Teams pagination">
+                            <ul class="pagination justify-content-center">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#" tabindex="-1">Previous</a>
+                                </li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">Next</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Team Details Modal -->
+    <div class="modal fade" id="teamModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Team Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Team Information</h6>
+                            <p><strong>Name:</strong> <span id="modalTeamName"></span></p>
+                            <p><strong>School:</strong> <span id="modalSchool"></span></p>
+                            <p><strong>Category:</strong> <span id="modalCategory"></span></p>
+                            <p><strong>Supervisor:</strong> <span id="modalSupervisor"></span></p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Team Members</h6>
+                            <ul id="modalMembers"></ul>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <h6>Description</h6>
+                        <p id="modalDescription"></p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success" id="modalApproveBtn">Approve Team</button>
+                    <button type="button" class="btn btn-danger" id="modalRejectBtn">Reject Team</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/script.js"></script>
+    <script>
+        // Search and filter functionality
+        document.getElementById('searchTeams').addEventListener('input', filterTeams);
+        document.getElementById('filterStatus').addEventListener('change', filterTeams);
+        document.getElementById('filterCategory').addEventListener('change', filterTeams);
+
+        function filterTeams() {
+            const searchTerm = document.getElementById('searchTeams').value.toLowerCase();
+            const statusFilter = document.getElementById('filterStatus').value;
+            const categoryFilter = document.getElementById('filterCategory').value;
+            const rows = document.querySelectorAll('#teamsTable tbody tr');
+
+            rows.forEach(row => {
+                const teamName = row.cells[0].textContent.toLowerCase();
+                const status = row.cells[4].querySelector('.badge').textContent.toLowerCase();
+                const category = row.cells[2].textContent.toLowerCase();
+
+                const matchesSearch = teamName.includes(searchTerm);
+                const matchesStatus = !statusFilter || status.includes(statusFilter);
+                const matchesCategory = !categoryFilter || category === categoryFilter.toLowerCase();
+
+                row.style.display = matchesSearch && matchesStatus && matchesCategory ? '' : 'none';
+            });
+        }
+
+        function clearFilters() {
+            document.getElementById('searchTeams').value = '';
+            document.getElementById('filterStatus').value = '';
+            document.getElementById('filterCategory').value = '';
+            filterTeams();
+        }
+
+        function viewTeam(teamId) {
+            // Mock team data - in real app, this would fetch from server
+            const teamData = {
+                1: {
+                    name: 'Tech Innovators',
+                    school: 'High School A',
+                    category: 'Technology',
+                    supervisor: 'Dr. Jane Smith',
+                    members: ['Alice Johnson', 'Bob Wilson', 'Charlie Brown', 'Diana Prince'],
+                    description: 'A team focused on developing innovative technology solutions for educational challenges.'
+                },
+                2: {
+                    name: 'Code Masters',
+                    school: 'High School B',
+                    category: 'Science',
+                    supervisor: 'Prof. Michael Chen',
+                    members: ['Eve Adams', 'Frank Miller', 'Grace Lee'],
+                    description: 'Exploring the intersection of coding and scientific research.'
+                }
+            };
+
+            const data = teamData[teamId];
+            if (data) {
+                document.getElementById('modalTeamName').textContent = data.name;
+                document.getElementById('modalSchool').textContent = data.school;
+                document.getElementById('modalCategory').textContent = data.category;
+                document.getElementById('modalSupervisor').textContent = data.supervisor;
+                document.getElementById('modalDescription').textContent = data.description;
+
+                const membersList = document.getElementById('modalMembers');
+                membersList.innerHTML = '';
+                data.members.forEach(member => {
+                    const li = document.createElement('li');
+                    li.textContent = member;
+                    membersList.appendChild(li);
+                });
+
+                new bootstrap.Modal(document.getElementById('teamModal')).show();
+            }
+        }
+
+        function approveTeam(teamId) {
+            window.EduComp.confirmAction('Are you sure you want to approve this team?', () => {
+                window.EduComp.showToast('Team approved successfully!', 'success');
+                // In real app, update the row status
+            });
+        }
+
+        function rejectTeam(teamId) {
+            const reason = prompt('Please provide a reason for rejection:');
+            if (reason) {
+                window.EduComp.showToast('Team rejected', 'warning');
+                // In real app, update the row status
+            }
+        }
+
+        function reconsiderTeam(teamId) {
+            window.EduComp.showToast('Team status changed to pending for reconsideration', 'info');
+        }
+
+        function exportTeams() {
+            window.EduComp.showToast('Exporting teams data...', 'info');
+            // In real app, trigger download
+        }
+    </script>
+</body>
+
+</html>

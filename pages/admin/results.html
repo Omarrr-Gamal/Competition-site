@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results & Ranking - EduComp</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="../../css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <h5 class="px-3 mb-3">EduComp</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.html">
+                                <i class="bi bi-house-door me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="setup.html">
+                                <i class="bi bi-gear me-2"></i>Competition Setup
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="team-management.html">
+                                <i class="bi bi-people me-2"></i>Team Management
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="judge-management.html">
+                                <i class="bi bi-person-check me-2"></i>Judge Management
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="rubrics.html">
+                                <i class="bi bi-clipboard-data me-2"></i>Rubrics
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="results.html">
+                                <i class="bi bi-trophy me-2"></i>Results & Ranking
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="certificates.html">
+                                <i class="bi bi-award me-2"></i>Certificates
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../../index.html">
+                                <i class="bi bi-box-arrow-right me-2"></i>Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <div
+                    class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Results & Live Ranking</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <button type="button" class="btn btn-sm btn-outline-secondary me-2" id="themeToggle">
+                            <i class="bi bi-moon-stars"></i> Toggle Theme
+                        </button>
+                        <button type="button" class="btn btn-sm btn-primary" onclick="refreshRankings()">
+                            <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-success" onclick="exportResults()">
+                            <i class="bi bi-download me-1"></i>Export
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters and Controls -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label for="rankingView" class="form-label">View</label>
+                                <select class="form-select" id="rankingView">
+                                    <option value="full">Full Rankings</option>
+                                    <option value="top10" selected>Top 10</option>
+                                    <option value="top3">Top 3</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="categoryFilter" class="form-label">Category</label>
+                                <select class="form-select" id="categoryFilter">
+                                    <option value="all" selected>All Categories</option>
+                                    <option value="technology">Technology</option>
+                                    <option value="science">Science</option>
+                                    <option value="social-impact">Social Impact</option>
+                                    <option value="engineering">Engineering</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="sortBy" class="form-label">Sort By</label>
+                                <select class="form-select" id="sortBy">
+                                    <option value="total" selected>Total Score</option>
+                                    <option value="innovation">Innovation</option>
+                                    <option value="technical">Technical Excellence</option>
+                                    <option value="design">Design & UX</option>
+                                    <option value="impact">Impact</option>
+                                    <option value="presentation">Presentation</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">&nbsp;</label>
+                                <div>
+                                    <button class="btn btn-outline-secondary w-100" onclick="applyFilters()">Apply
+                                        Filters</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Leaderboard -->
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Live Leaderboard</h5>
+                        <div class="d-flex align-items-center">
+                            <span class="badge bg-success me-2">
+                                <i class="bi bi-circle-fill text-success me-1"></i>Live
+                            </span>
+                            <small class="text-muted">Last updated: <span id="lastUpdate">2 minutes ago</span></small>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="rankingsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Team</th>
+                                        <th>School</th>
+                                        <th>Category</th>
+                                        <th>Innovation</th>
+                                        <th>Technical</th>
+                                        <th>Design</th>
+                                        <th>Impact</th>
+                                        <th>Presentation</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="rank-top3">
+                                        <td><strong>1</strong> <i class="bi bi-trophy-fill text-warning"></i></td>
+                                        <td><strong>Future Engineers</strong></td>
+                                        <td>High School C</td>
+                                        <td>Engineering</td>
+                                        <td>8.5</td>
+                                        <td>9.0</td>
+                                        <td>8.2</td>
+                                        <td>9.2</td>
+                                        <td>8.8</td>
+                                        <td><strong>43.7</strong></td>
+                                        <td><span class="badge bg-success">Final</span></td>
+                                    </tr>
+                                    <tr class="rank-top3">
+                                        <td><strong>2</strong> <i class="bi bi-trophy-fill text-secondary"></i></td>
+                                        <td><strong>Tech Innovators</strong></td>
+                                        <td>High School A</td>
+                                        <td>Technology</td>
+                                        <td>8.8</td>
+                                        <td>8.5</td>
+                                        <td>8.7</td>
+                                        <td>8.0</td>
+                                        <td>8.5</td>
+                                        <td><strong>42.5</strong></td>
+                                        <td><span class="badge bg-success">Final</span></td>
+                                    </tr>
+                                    <tr class="rank-top3">
+                                        <td><strong>3</strong> <i class="bi bi-trophy-fill text-danger"></i></td>
+                                        <td><strong>Code Masters</strong></td>
+                                        <td>High School B</td>
+                                        <td>Science</td>
+                                        <td>8.2</td>
+                                        <td>8.8</td>
+                                        <td>7.9</td>
+                                        <td>8.5</td>
+                                        <td>8.2</td>
+                                        <td><strong>41.6</strong></td>
+                                        <td><span class="badge bg-success">Final</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>Innovate Now</td>
+                                        <td>High School D</td>
+                                        <td>Social Impact</td>
+                                        <td>7.8</td>
+                                        <td>7.5</td>
+                                        <td>8.0</td>
+                                        <td>8.2</td>
+                                        <td>7.9</td>
+                                        <td>39.4</td>
+                                        <td><span class="badge bg-success">Final</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>Green Solutions</td>
+                                        <td>High School E</td>
+                                        <td>Science</td>
+                                        <td>7.5</td>
+                                        <td>8.0</td>
+                                        <td>7.8</td>
+                                        <td>8.0</td>
+                                        <td>7.5</td>
+                                        <td>38.8</td>
+                                        <td><span class="badge bg-success">Final</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td>Digital Minds</td>
+                                        <td>High School F</td>
+                                        <td>Technology</td>
+                                        <td>7.2</td>
+                                        <td>7.8</td>
+                                        <td>7.5</td>
+                                        <td>7.5</td>
+                                        <td>7.2</td>
+                                        <td>37.2</td>
+                                        <td><span class="badge bg-warning">Pending</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>7</td>
+                                        <td>Smart Agriculture</td>
+                                        <td>High School G</td>
+                                        <td>Engineering</td>
+                                        <td>7.0</td>
+                                        <td>7.5</td>
+                                        <td>7.2</td>
+                                        <td>7.8</td>
+                                        <td>7.0</td>
+                                        <td>36.5</td>
+                                        <td><span class="badge bg-success">Final</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td>Educational VR</td>
+                                        <td>High School H</td>
+                                        <td>Technology</td>
+                                        <td>6.8</td>
+                                        <td>7.2</td>
+                                        <td>7.5</td>
+                                        <td>7.0</td>
+                                        <td>7.2</td>
+                                        <td>35.7</td>
+                                        <td><span class="badge bg-success">Final</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>9</td>
+                                        <td>Community Health</td>
+                                        <td>High School I</td>
+                                        <td>Social Impact</td>
+                                        <td>6.5</td>
+                                        <td>6.8</td>
+                                        <td>7.0</td>
+                                        <td>7.5</td>
+                                        <td>6.9</td>
+                                        <td>34.7</td>
+                                        <td><span class="badge bg-success">Final</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>10</td>
+                                        <td>AI Learning</td>
+                                        <td>High School J</td>
+                                        <td>Technology</td>
+                                        <td>6.2</td>
+                                        <td>6.5</td>
+                                        <td>6.8</td>
+                                        <td>6.7</td>
+                                        <td>6.5</td>
+                                        <td>32.7</td>
+                                        <td><span class="badge bg-success">Final</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics Charts -->
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Score Distribution</h6>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="scoreDistributionChart" width="400" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Category Performance</h6>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="categoryPerformanceChart" width="400" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Export Options -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Export Options</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <button class="btn btn-outline-primary w-100 mb-2" onclick="exportPDF()">
+                                            <i class="bi bi-file-earmark-pdf me-1"></i>Export PDF
+                                        </button>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button class="btn btn-outline-success w-100 mb-2" onclick="exportExcel()">
+                                            <i class="bi bi-file-earmark-excel me-1"></i>Export Excel
+                                        </button>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button class="btn btn-outline-info w-100 mb-2" onclick="exportCSV()">
+                                            <i class="bi bi-filetype-csv me-1"></i>Export CSV
+                                        </button>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button class="btn btn-outline-secondary w-100 mb-2" onclick="shareResults()">
+                                            <i class="bi bi-share me-1"></i>Share Results
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/script.js"></script>
+    <script>
+        // Score Distribution Chart
+        const scoreCtx = document.getElementById('scoreDistributionChart').getContext('2d');
+        new Chart(scoreCtx, {
+            type: 'bar',
+            data: {
+                labels: ['35-40', '40-45', '30-35', '25-30', '20-25'],
+                datasets: [{
+                    label: 'Number of Teams',
+                    data: [3, 4, 2, 1, 0],
+                    backgroundColor: 'rgba(0, 123, 255, 0.6)',
+                    borderColor: 'rgba(0, 123, 255, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Category Performance Chart
+        const categoryCtx = document.getElementById('categoryPerformanceChart').getContext('2d');
+        new Chart(categoryCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Innovation', 'Technical Excellence', 'Design & UX', 'Impact & Feasibility', 'Presentation'],
+                datasets: [{
+                    label: 'Technology',
+                    data: [8.5, 8.2, 8.1, 7.8, 8.0],
+                    borderColor: 'rgba(0, 123, 255, 1)',
+                    backgroundColor: 'rgba(0, 123, 255, 0.2)'
+                }, {
+                    label: 'Science',
+                    data: [7.8, 8.1, 7.5, 8.2, 7.8],
+                    borderColor: 'rgba(40, 167, 69, 1)',
+                    backgroundColor: 'rgba(40, 167, 69, 0.2)'
+                }, {
+                    label: 'Engineering',
+                    data: [8.2, 8.5, 7.8, 8.8, 8.2],
+                    borderColor: 'rgba(255, 193, 7, 1)',
+                    backgroundColor: 'rgba(255, 193, 7, 0.2)'
+                }, {
+                    label: 'Social Impact',
+                    data: [7.5, 7.2, 7.8, 8.5, 7.9],
+                    borderColor: 'rgba(220, 53, 69, 1)',
+                    backgroundColor: 'rgba(220, 53, 69, 0.2)'
+                }]
+            },
+            options: {
+                responsive: true,
+                elements: {
+                    line: {
+                        borderWidth: 2
+                    }
+                }
+            }
+        });
+
+        function refreshRankings() {
+            document.getElementById('lastUpdate').textContent = 'Just now';
+            window.EduComp.showToast('Rankings refreshed!', 'success');
+            // In real app, fetch updated data
+        }
+
+        function applyFilters() {
+            window.EduComp.showToast('Filters applied!', 'info');
+            // In real app, filter the table data
+        }
+
+        function exportResults() {
+            window.EduComp.showToast('Exporting results...', 'info');
+        }
+
+        function exportPDF() {
+            window.EduComp.showToast('Generating PDF...', 'info');
+        }
+
+        function exportExcel() {
+            window.EduComp.showToast('Generating Excel file...', 'info');
+        }
+
+        function exportCSV() {
+            window.EduComp.showToast('Generating CSV file...', 'info');
+        }
+
+        function shareResults() {
+            window.EduComp.showToast('Opening share options...', 'info');
+        }
+
+        // Simulate live updates
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('lastUpdate').textContent = '1 minute ago';
+        }, 60000);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubrics Management - EduComp</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="../../css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <h5 class="px-3 mb-3">EduComp</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.html">
+                                <i class="bi bi-house-door me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="setup.html">
+                                <i class="bi bi-gear me-2"></i>Competition Setup
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="team-management.html">
+                                <i class="bi bi-people me-2"></i>Team Management
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="judge-management.html">
+                                <i class="bi bi-person-check me-2"></i>Judge Management
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="rubrics.html">
+                                <i class="bi bi-clipboard-data me-2"></i>Rubrics
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="results.html">
+                                <i class="bi bi-trophy me-2"></i>Results & Ranking
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="certificates.html">
+                                <i class="bi bi-award me-2"></i>Certificates
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../../index.html">
+                                <i class="bi bi-box-arrow-right me-2"></i>Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <div
+                    class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Rubrics Management</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <button type="button" class="btn btn-sm btn-outline-secondary me-2" id="themeToggle">
+                            <i class="bi bi-moon-stars"></i> Toggle Theme
+                        </button>
+                        <button type="button" class="btn btn-sm btn-primary" onclick="addCriteria()">
+                            <i class="bi bi-plus-circle me-1"></i>Add Criteria
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-8">
+                        <!-- Rubrics Editor -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Evaluation Criteria</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="criteriaList">
+                                    <!-- Innovation Criteria -->
+                                    <div class="criteria-item mb-4 p-3 border rounded">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <h6 class="mb-0">Innovation</h6>
+                                            <div>
+                                                <span class="badge bg-primary me-2">25%</span>
+                                                <button class="btn btn-sm btn-outline-warning"
+                                                    onclick="editCriteria('innovation')">Edit</button>
+                                                <button class="btn btn-sm btn-outline-danger"
+                                                    onclick="deleteCriteria('innovation')">Delete</button>
+                                            </div>
+                                        </div>
+                                        <p class="text-muted small mb-2">Originality and creativity of the solution</p>
+                                        <div class="row text-center">
+                                            <div class="col-2"><strong>1-2</strong><br><small>Poor</small></div>
+                                            <div class="col-2"><strong>3-4</strong><br><small>Fair</small></div>
+                                            <div class="col-2"><strong>5-6</strong><br><small>Good</small></div>
+                                            <div class="col-2"><strong>7-8</strong><br><small>Very Good</small></div>
+                                            <div class="col-2"><strong>9-10</strong><br><small>Excellent</small></div>
+                                            <div class="col-2"><strong>Max: 10</strong></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Technical Excellence Criteria -->
+                                    <div class="criteria-item mb-4 p-3 border rounded">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <h6 class="mb-0">Technical Excellence</h6>
+                                            <div>
+                                                <span class="badge bg-success me-2">25%</span>
+                                                <button class="btn btn-sm btn-outline-warning"
+                                                    onclick="editCriteria('technical')">Edit</button>
+                                                <button class="btn btn-sm btn-outline-danger"
+                                                    onclick="deleteCriteria('technical')">Delete</button>
+                                            </div>
+                                        </div>
+                                        <p class="text-muted small mb-2">Code quality, implementation, and technical
+                                            skills</p>
+                                        <div class="row text-center">
+                                            <div class="col-2"><strong>1-2</strong><br><small>Poor</small></div>
+                                            <div class="col-2"><strong>3-4</strong><br><small>Fair</small></div>
+                                            <div class="col-2"><strong>5-6</strong><br><small>Good</small></div>
+                                            <div class="col-2"><strong>7-8</strong><br><small>Very Good</small></div>
+                                            <div class="col-2"><strong>9-10</strong><br><small>Excellent</small></div>
+                                            <div class="col-2"><strong>Max: 10</strong></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Design & UX Criteria -->
+                                    <div class="criteria-item mb-4 p-3 border rounded">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <h6 class="mb-0">Design & UX</h6>
+                                            <div>
+                                                <span class="badge bg-info me-2">20%</span>
+                                                <button class="btn btn-sm btn-outline-warning"
+                                                    onclick="editCriteria('design')">Edit</button>
+                                                <button class="btn btn-sm btn-outline-danger"
+                                                    onclick="deleteCriteria('design')">Delete</button>
+                                            </div>
+                                        </div>
+                                        <p class="text-muted small mb-2">User interface, user experience, and visual
+                                            design</p>
+                                        <div class="row text-center">
+                                            <div class="col-2"><strong>1-2</strong><br><small>Poor</small></div>
+                                            <div class="col-2"><strong>3-4</strong><br><small>Fair</small></div>
+                                            <div class="col-2"><strong>5-6</strong><br><small>Good</small></div>
+                                            <div class="col-2"><strong>7-8</strong><br><small>Very Good</small></div>
+                                            <div class="col-2"><strong>9-10</strong><br><small>Excellent</small></div>
+                                            <div class="col-2"><strong>Max: 10</strong></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Impact & Feasibility Criteria -->
+                                    <div class="criteria-item mb-4 p-3 border rounded">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <h6 class="mb-0">Impact & Feasibility</h6>
+                                            <div>
+                                                <span class="badge bg-warning me-2">15%</span>
+                                                <button class="btn btn-sm btn-outline-warning"
+                                                    onclick="editCriteria('impact')">Edit</button>
+                                                <button class="btn btn-sm btn-outline-danger"
+                                                    onclick="deleteCriteria('impact')">Delete</button>
+                                            </div>
+                                        </div>
+                                        <p class="text-muted small mb-2">Real-world application and practicality</p>
+                                        <div class="row text-center">
+                                            <div class="col-2"><strong>1-2</strong><br><small>Poor</small></div>
+                                            <div class="col-2"><strong>3-4</strong><br><small>Fair</small></div>
+                                            <div class="col-2"><strong>5-6</strong><br><small>Good</small></div>
+                                            <div class="col-2"><strong>7-8</strong><br><small>Very Good</small></div>
+                                            <div class="col-2"><strong>9-10</strong><br><small>Excellent</small></div>
+                                            <div class="col-2"><strong>Max: 10</strong></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Presentation Criteria -->
+                                    <div class="criteria-item mb-4 p-3 border rounded">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <h6 class="mb-0">Presentation</h6>
+                                            <div>
+                                                <span class="badge bg-secondary me-2">15%</span>
+                                                <button class="btn btn-sm btn-outline-warning"
+                                                    onclick="editCriteria('presentation')">Edit</button>
+                                                <button class="btn btn-sm btn-outline-danger"
+                                                    onclick="deleteCriteria('presentation')">Delete</button>
+                                            </div>
+                                        </div>
+                                        <p class="text-muted small mb-2">Clarity, professionalism, and communication</p>
+                                        <div class="row text-center">
+                                            <div class="col-2"><strong>1-2</strong><br><small>Poor</small></div>
+                                            <div class="col-2"><strong>3-4</strong><br><small>Fair</small></div>
+                                            <div class="col-2"><strong>5-6</strong><br><small>Good</small></div>
+                                            <div class="col-2"><strong>7-8</strong><br><small>Very Good</small></div>
+                                            <div class="col-2"><strong>9-10</strong><br><small>Excellent</small></div>
+                                            <div class="col-2"><strong>Max: 10</strong></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-4 p-3 bg-light rounded">
+                                    <h6>Total Weight Distribution</h6>
+                                    <div class="progress mb-2">
+                                        <div class="progress-bar bg-primary" style="width: 25%">Innovation 25%</div>
+                                        <div class="progress-bar bg-success" style="width: 25%">Technical 25%</div>
+                                        <div class="progress-bar bg-info" style="width: 20%">Design 20%</div>
+                                        <div class="progress-bar bg-warning" style="width: 15%">Impact 15%</div>
+                                        <div class="progress-bar bg-secondary" style="width: 15%">Presentation 15%</div>
+                                    </div>
+                                    <small class="text-muted">Total: 100% - All criteria properly weighted</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Rubrics Settings</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label for="scoringScale" class="form-label">Scoring Scale</label>
+                                    <select class="form-select" id="scoringScale">
+                                        <option value="10" selected>1-10 Scale</option>
+                                        <option value="5">1-5 Scale</option>
+                                        <option value="100">0-100 Points</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="allowComments" checked>
+                                        <label class="form-check-label" for="allowComments">
+                                            Require judge comments
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="anonymousReview" checked>
+                                        <label class="form-check-label" for="anonymousReview">
+                                            Anonymous reviews
+                                        </label>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary w-100" onclick="saveRubricsSettings()">Save
+                                    Settings</button>
+                            </div>
+                        </div>
+                        <div class="card mt-3">
+                            <div class="card-header">
+                                <h6 class="mb-0">Quick Actions</h6>
+                            </div>
+                            <div class="card-body">
+                                <button class="btn btn-sm btn-outline-primary w-100 mb-2" onclick="duplicateRubrics()">
+                                    <i class="bi bi-copy me-1"></i>Duplicate Rubrics
+                                </button>
+                                <button class="btn btn-sm btn-outline-success w-100 mb-2" onclick="exportRubrics()">
+                                    <i class="bi bi-download me-1"></i>Export Rubrics
+                                </button>
+                                <button class="btn btn-sm btn-outline-info w-100 mb-2" onclick="importRubrics()">
+                                    <i class="bi bi-upload me-1"></i>Import Rubrics
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger w-100" onclick="resetRubrics()">
+                                    <i class="bi bi-arrow-counterclockwise me-1"></i>Reset to Default
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add/Edit Criteria Modal -->
+    <div class="modal fade" id="criteriaModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="criteriaModalTitle">Add Evaluation Criteria</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="criteriaForm">
+                        <div class="row mb-3">
+                            <div class="col-md-8">
+                                <label for="criteriaName" class="form-label">Criteria Name *</label>
+                                <input type="text" class="form-control" id="criteriaName" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="criteriaWeight" class="form-label">Weight (%) *</label>
+                                <input type="number" class="form-control" id="criteriaWeight" min="1" max="100"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="criteriaDescription" class="form-label">Description *</label>
+                            <textarea class="form-control" id="criteriaDescription" rows="3" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Scoring Guidelines</label>
+                            <div id="guidelinesList">
+                                <div class="input-group mb-2">
+                                    <span class="input-group-text">1-2</span>
+                                    <input type="text" class="form-control" placeholder="Poor criteria description">
+                                </div>
+                                <div class="input-group mb-2">
+                                    <span class="input-group-text">3-4</span>
+                                    <input type="text" class="form-control" placeholder="Fair criteria description">
+                                </div>
+                                <div class="input-group mb-2">
+                                    <span class="input-group-text">5-6</span>
+                                    <input type="text" class="form-control" placeholder="Good criteria description">
+                                </div>
+                                <div class="input-group mb-2">
+                                    <span class="input-group-text">7-8</span>
+                                    <input type="text" class="form-control"
+                                        placeholder="Very good criteria description">
+                                </div>
+                                <div class="input-group mb-2">
+                                    <span class="input-group-text">9-10</span>
+                                    <input type="text" class="form-control"
+                                        placeholder="Excellent criteria description">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveCriteriaBtn">Save Criteria</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/script.js"></script>
+    <script>
+        function addCriteria() {
+            document.getElementById('criteriaModalTitle').textContent = 'Add Evaluation Criteria';
+            document.getElementById('criteriaForm').reset();
+            new bootstrap.Modal(document.getElementById('criteriaModal')).show();
+        }
+
+        function editCriteria(criteriaId) {
+            document.getElementById('criteriaModalTitle').textContent = 'Edit Evaluation Criteria';
+            // In real app, populate form with criteria data
+            new bootstrap.Modal(document.getElementById('criteriaModal')).show();
+        }
+
+        function deleteCriteria(criteriaId) {
+            window.EduComp.confirmAction('Are you sure you want to delete this criteria? This action cannot be undone.', () => {
+                window.EduComp.showToast('Criteria deleted successfully', 'warning');
+            });
+        }
+
+        function saveRubricsSettings() {
+            window.EduComp.showToast('Rubrics settings saved successfully!', 'success');
+        }
+
+        function duplicateRubrics() {
+            window.EduComp.showToast('Rubrics duplicated for next competition', 'info');
+        }
+
+        function exportRubrics() {
+            window.EduComp.showToast('Rubrics exported successfully', 'success');
+        }
+
+        function importRubrics() {
+            window.EduComp.showToast('Rubrics import feature opened', 'info');
+        }
+
+        function resetRubrics() {
+            window.EduComp.confirmAction('Are you sure you want to reset rubrics to default? All custom changes will be lost.', () => {
+                window.EduComp.showToast('Rubrics reset to default', 'warning');
+            });
+        }
+
+        document.getElementById('saveCriteriaBtn').addEventListener('click', () => {
+            const form = document.getElementById('criteriaForm');
+            if (form.checkValidity()) {
+                window.EduComp.showToast('Criteria saved successfully!', 'success');
+                bootstrap.Modal.getInstance(document.getElementById('criteriaModal')).hide();
+            } else {
+                form.classList.add('was-validated');
+            }
+        });
+
+        window.EduComp.validateForm('criteriaForm');
+    </script>
+</body>
+
+</html>

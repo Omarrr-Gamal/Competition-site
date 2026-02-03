@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificates - EduComp</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="../../css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <h5 class="px-3 mb-3">EduComp</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.html">
+                                <i class="bi bi-house-door me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="setup.html">
+                                <i class="bi bi-gear me-2"></i>Competition Setup
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="team-management.html">
+                                <i class="bi bi-people me-2"></i>Team Management
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="judge-management.html">
+                                <i class="bi bi-person-check me-2"></i>Judge Management
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="rubrics.html">
+                                <i class="bi bi-clipboard-data me-2"></i>Rubrics
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="results.html">
+                                <i class="bi bi-trophy me-2"></i>Results & Ranking
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="certificates.html">
+                                <i class="bi bi-award me-2"></i>Certificates
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../../index.html">
+                                <i class="bi bi-box-arrow-right me-2"></i>Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <div
+                    class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Certificate Management</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <button type="button" class="btn btn-sm btn-outline-secondary me-2" id="themeToggle">
+                            <i class="bi bi-moon-stars"></i> Toggle Theme
+                        </button>
+                        <button type="button" class="btn btn-sm btn-primary" onclick="generateAllCertificates()">
+                            <i class="bi bi-magic me-1"></i>Generate All
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-8">
+                        <!-- Certificate Template Editor -->
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Certificate Template</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="templateName" class="form-label">Template Name</label>
+                                        <input type="text" class="form-control" id="templateName"
+                                            value="EduComp Achievement Certificate">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="certificateType" class="form-label">Certificate Type</label>
+                                        <select class="form-select" id="certificateType">
+                                            <option value="participation">Participation</option>
+                                            <option value="achievement" selected>Achievement</option>
+                                            <option value="excellence">Excellence</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Certificate Preview -->
+                                <div class="certificate-preview mb-4">
+                                    <div class="text-center">
+                                        <h3>EduComp Achievement Certificate</h3>
+                                        <p>This certifies that</p>
+                                        <h4 id="previewName">[Team Name]</h4>
+                                        <p>has successfully participated in the</p>
+                                        <h5>EduComp 2024 Competition</h5>
+                                        <p>and achieved</p>
+                                        <h4 id="previewAchievement">[Achievement Level]</h4>
+                                        <p>Awarded on</p>
+                                        <p id="previewDate">[Date]</p>
+                                        <div class="row mt-4">
+                                            <div class="col-4">
+                                                <hr>
+                                                <p>Organizer Signature</p>
+                                            </div>
+                                            <div class="col-4">
+                                                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjRjVGNUY1Ii8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmaWxsPSIjOUI5QkE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5TZGFsPC90ZXh0Pgo8L3N2Zz4="
+                                                    alt="Seal" class="img-fluid" style="max-width: 60px;">
+                                            </div>
+                                            <div class="col-4">
+                                                <hr>
+                                                <p>Judge Signature</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Template Customization -->
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6>Colors & Styling</h6>
+                                        <div class="mb-3">
+                                            <label for="primaryColor" class="form-label">Primary Color</label>
+                                            <input type="color" class="form-control form-control-color"
+                                                id="primaryColor" value="#007bff">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="secondaryColor" class="form-label">Secondary Color</label>
+                                            <input type="color" class="form-control form-control-color"
+                                                id="secondaryColor" value="#6c757d">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="fontFamily" class="form-label">Font Family</label>
+                                            <select class="form-select" id="fontFamily">
+                                                <option value="serif">Serif</option>
+                                                <option value="sans-serif" selected>Sans Serif</option>
+                                                <option value="monospace">Monospace</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Content</h6>
+                                        <div class="mb-3">
+                                            <label for="headerText" class="form-label">Header Text</label>
+                                            <input type="text" class="form-control" id="headerText"
+                                                value="EduComp Achievement Certificate">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="bodyText" class="form-label">Body Text</label>
+                                            <textarea class="form-control" id="bodyText"
+                                                rows="3">This certifies that [Team Name] has successfully participated in the EduComp 2024 Competition and achieved [Achievement Level]</textarea>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="footerText" class="form-label">Footer Text</label>
+                                            <input type="text" class="form-control" id="footerText"
+                                                value="Awarded on [Date]">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-primary" onclick="saveTemplate()">Save Template</button>
+                                    <button class="btn btn-outline-secondary"
+                                        onclick="previewTemplate()">Preview</button>
+                                    <button class="btn btn-outline-info" onclick="resetTemplate()">Reset to
+                                        Default</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bulk Generation -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Bulk Certificate Generation</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <label for="generateType" class="form-label">Generate For</label>
+                                        <select class="form-select" id="generateType">
+                                            <option value="all">All Teams</option>
+                                            <option value="top3">Top 3 Teams</option>
+                                            <option value="participants">All Participants</option>
+                                            <option value="winners">Winners Only</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="format" class="form-label">Format</label>
+                                        <select class="form-select" id="format">
+                                            <option value="pdf" selected>PDF</option>
+                                            <option value="png">PNG</option>
+                                            <option value="jpg">JPG</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="quality" class="form-label">Quality</label>
+                                        <select class="form-select" id="quality">
+                                            <option value="standard">Standard</option>
+                                            <option value="high" selected>High</option>
+                                            <option value="premium">Premium</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="includeSeal" checked>
+                                        <label class="form-check-label" for="includeSeal">
+                                            Include official seal
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="includeSignatures" checked>
+                                        <label class="form-check-label" for="includeSignatures">
+                                            Include signatures
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="sendEmail" checked>
+                                        <label class="form-check-label" for="sendEmail">
+                                            Send via email after generation
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="progress mb-3" id="generationProgress" style="display: none;">
+                                    <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                                </div>
+
+                                <button class="btn btn-success" onclick="generateCertificates()">
+                                    <i class="bi bi-play-circle me-1"></i>Generate Certificates
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <!-- Generated Certificates List -->
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h6 class="mb-0">Generated Certificates</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="list-group list-group-flush">
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        Future Engineers - 1st Place
+                                        <div>
+                                            <button class="btn btn-sm btn-outline-primary me-1"
+                                                onclick="downloadCertificate(1)">Download</button>
+                                            <button class="btn btn-sm btn-outline-info"
+                                                onclick="emailCertificate(1)">Email</button>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        Tech Innovators - 2nd Place
+                                        <div>
+                                            <button class="btn btn-sm btn-outline-primary me-1"
+                                                onclick="downloadCertificate(2)">Download</button>
+                                            <button class="btn btn-sm btn-outline-info"
+                                                onclick="emailCertificate(2)">Email</button>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        Code Masters - 3rd Place
+                                        <div>
+                                            <button class="btn btn-sm btn-outline-primary me-1"
+                                                onclick="downloadCertificate(3)">Download</button>
+                                            <button class="btn btn-sm btn-outline-info"
+                                                onclick="emailCertificate(3)">Email</button>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                                        Innovate Now - Participation
+                                        <div>
+                                            <button class="btn btn-sm btn-outline-primary me-1"
+                                                onclick="downloadCertificate(4)">Download</button>
+                                            <button class="btn btn-sm btn-outline-info"
+                                                onclick="emailCertificate(4)">Email</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Statistics -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Certificate Statistics</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <strong>Total Generated:</strong> 24 certificates
+                                </div>
+                                <div class="mb-3">
+                                    <strong>Achievement Certificates:</strong> 3
+                                </div>
+                                <div class="mb-3">
+                                    <strong>Participation Certificates:</strong> 21
+                                </div>
+                                <div class="mb-3">
+                                    <strong>Last Generated:</strong><br>
+                                    May 5, 2024
+                                </div>
+                                <div class="mb-3">
+                                    <strong>Emails Sent:</strong> 18
+                                </div>
+                                <button class="btn btn-outline-primary w-100" onclick="viewStatistics()">
+                                    View Detailed Stats
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/script.js"></script>
+    <script>
+        function saveTemplate() {
+            window.EduComp.showToast('Certificate template saved successfully!', 'success');
+        }
+
+        function previewTemplate() {
+            window.EduComp.showToast('Opening template preview...', 'info');
+        }
+
+        function resetTemplate() {
+            window.EduComp.confirmAction('Are you sure you want to reset the template to default?', () => {
+                window.EduComp.showToast('Template reset to default', 'warning');
+            });
+        }
+
+        function generateAllCertificates() {
+            window.EduComp.confirmAction('Generate certificates for all teams?', () => {
+                generateCertificates();
+            });
+        }
+
+        function generateCertificates() {
+            const progressBar = document.querySelector('#generationProgress .progress-bar');
+            const progressDiv = document.getElementById('generationProgress');
+            progressDiv.style.display = 'block';
+            progressBar.style.width = '0%';
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                progressBar.style.width = progress + '%';
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        progressDiv.style.display = 'none';
+                        window.EduComp.showToast('Certificates generated successfully!', 'success');
+                    }, 500);
+                }
+            }, 200);
+        }
+
+        function downloadCertificate(id) {
+            window.EduComp.showToast('Downloading certificate...', 'info');
+        }
+
+        function emailCertificate(id) {
+            window.EduComp.showToast('Sending certificate via email...', 'info');
+        }
+
+        function viewStatistics() {
+            window.EduComp.showToast('Opening detailed statistics...', 'info');
+        }
+
+        // Update preview dynamically
+        document.getElementById('headerText').addEventListener('input', updatePreview);
+        document.getElementById('footerText').addEventListener('input', updatePreview);
+
+        function updatePreview() {
+            const headerText = document.getElementById('headerText').value;
+            const footerText = document.getElementById('footerText').value;
+
+            document.querySelector('.certificate-preview h3').textContent = headerText;
+            document.querySelector('.certificate-preview p:last-of-type').textContent = footerText;
+        }
+    </script>
+</body>
+
+</html>

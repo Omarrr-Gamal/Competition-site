@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Submission - EduComp</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="../../css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <h5 class="px-3 mb-3">EduComp</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.html">
+                                <i class="bi bi-house-door me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="team-registration.html">
+                                <i class="bi bi-people me-2"></i>Team Registration
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="project-submission.html">
+                                <i class="bi bi-upload me-2"></i>Project Submission
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../../index.html">
+                                <i class="bi bi-box-arrow-right me-2"></i>Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <div
+                    class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Project Submission</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="themeToggle">
+                            <i class="bi bi-moon-stars"></i> Toggle Theme
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Submit Your Project</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="submissionForm">
+                                    <div class="row mb-3">
+                                        <div class="col-md-8">
+                                            <label for="projectTitle" class="form-label">Project Title *</label>
+                                            <input type="text" class="form-control" id="projectTitle"
+                                                value="AI-Powered Learning Assistant" required>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="version" class="form-label">Version</label>
+                                            <select class="form-select" id="version">
+                                                <option value="1">Version 1 (Initial)</option>
+                                                <option value="2" selected>Version 2 (Updated)</option>
+                                                <option value="3">Version 3 (Final)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="description" class="form-label">Project Description *</label>
+                                        <textarea class="form-control" id="description" rows="4"
+                                            required>An AI-powered learning assistant that helps students with personalized study plans and instant doubt clearing.</textarea>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label for="category" class="form-label">Competition Category *</label>
+                                            <select class="form-select" id="category" required>
+                                                <option value="technology" selected>Technology</option>
+                                                <option value="science">Science</option>
+                                                <option value="social-impact">Social Impact</option>
+                                                <option value="engineering">Engineering</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="difficulty" class="form-label">Difficulty Level</label>
+                                            <select class="form-select" id="difficulty">
+                                                <option value="beginner">Beginner</option>
+                                                <option value="intermediate" selected>Intermediate</option>
+                                                <option value="advanced">Advanced</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- File Uploads -->
+                                    <div class="mb-4">
+                                        <h6>File Uploads</h6>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="technicalReport" class="form-label">Technical Report (PDF)
+                                                    *</label>
+                                                <input type="file" class="form-control" id="technicalReport"
+                                                    accept=".pdf" required>
+                                                <div class="form-text">Max 10MB</div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="sourceCode" class="form-label">Source Code (ZIP) *</label>
+                                                <input type="file" class="form-control" id="sourceCode"
+                                                    accept=".zip,.rar" required>
+                                                <div class="form-text">Max 50MB</div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="images" class="form-label">Project Images (ZIP)</label>
+                                                <input type="file" class="form-control" id="images" accept=".zip,.rar"
+                                                    multiple>
+                                                <div class="form-text">Max 20MB</div>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="video" class="form-label">Demo Video (MP4)</label>
+                                                <input type="file" class="form-control" id="video"
+                                                    accept=".mp4,.avi,.mov">
+                                                <div class="form-text">Max 100MB</div>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="additionalFiles" class="form-label">Additional Files</label>
+                                            <input type="file" class="form-control" id="additionalFiles" multiple>
+                                            <div class="form-text">Any other supporting files</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Progress Tracker -->
+                                    <div class="mb-4">
+                                        <h6>Submission Progress</h6>
+                                        <div class="progress mb-2">
+                                            <div class="progress-bar" role="progressbar" style="width: 75%"
+                                                aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">75%</div>
+                                        </div>
+                                        <small class="text-muted">3 of 4 required files uploaded</small>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="originality" required>
+                                            <label class="form-check-label" for="originality">
+                                                I confirm that this project is original work and complies with
+                                                competition rules *
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary">Submit Project</button>
+                                    <button type="button" class="btn btn-secondary ms-2" onclick="saveDraft()">Save as
+                                        Draft</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Submission Guidelines</h6>
+                            </div>
+                            <div class="card-body">
+                                <h6>Requirements:</h6>
+                                <ul class="small">
+                                    <li>Technical report in PDF format</li>
+                                    <li>Source code in ZIP archive</li>
+                                    <li>Project images or screenshots</li>
+                                    <li>Demo video (optional but recommended)</li>
+                                </ul>
+                                <h6>File Size Limits:</h6>
+                                <ul class="small">
+                                    <li>PDF: 10MB max</li>
+                                    <li>Source Code: 50MB max</li>
+                                    <li>Images: 20MB max</li>
+                                    <li>Video: 100MB max</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="card mt-3">
+                            <div class="card-header">
+                                <h6 class="mb-0">Version History</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-2">
+                                    <strong>Version 2</strong> (Current)<br>
+                                    <small class="text-muted">Submitted: April 10, 2024</small>
+                                </div>
+                                <div class="mb-2">
+                                    <strong>Version 1</strong><br>
+                                    <small class="text-muted">Submitted: March 25, 2024</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card mt-3">
+                            <div class="card-header">
+                                <h6 class="mb-0">Important Dates</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-2">
+                                    <strong>Submission Deadline:</strong><br>
+                                    April 15, 2024
+                                </div>
+                                <div class="mb-2">
+                                    <strong>Judging Period:</strong><br>
+                                    April 16-30, 2024
+                                </div>
+                                <div>
+                                    <strong>Results Announcement:</strong><br>
+                                    May 5, 2024
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal fade" id="confirmModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirm Submission</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="confirmMessage">Are you sure you want to submit your project? You won't be able to make
+                        changes after submission.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="confirmBtn">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/script.js"></script>
+    <script>
+        document.getElementById('submissionForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            window.EduComp.confirmAction('Are you sure you want to submit your project? You won\'t be able to make changes after submission.', () => {
+                window.EduComp.showToast('Project submitted successfully!', 'success');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+            });
+        });
+
+        function saveDraft() {
+            window.EduComp.showToast('Draft saved successfully!', 'info');
+        }
+
+        // File upload validation
+        document.querySelectorAll('input[type="file"]').forEach(input => {
+            input.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const maxSizes = {
+                        'technicalReport': 10 * 1024 * 1024, // 10MB
+                        'sourceCode': 50 * 1024 * 1024, // 50MB
+                        'images': 20 * 1024 * 1024, // 20MB
+                        'video': 100 * 1024 * 1024 // 100MB
+                    };
+                    const maxSize = maxSizes[e.target.id];
+                    if (maxSize && file.size > maxSize) {
+                        window.EduComp.showToast(`File size exceeds limit for ${e.target.labels[0].textContent}`, 'warning');
+                        e.target.value = '';
+                    }
+                }
+            });
+        });
+
+        window.EduComp.validateForm('submissionForm');
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Review - EduComp</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="../../css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <h5 class="px-3 mb-3">EduComp</h5>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.html">
+                                <i class="bi bi-house-door me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="review.html">
+                                <i class="bi bi-clipboard-check me-2"></i>Review Projects
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../../index.html">
+                                <i class="bi bi-box-arrow-right me-2"></i>Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Project Review</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="themeToggle">
+                            <i class="bi bi-moon-stars"></i> Toggle Theme
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project Info -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">AI-Powered Learning Assistant</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Team:</strong> Tech Innovators</p>
+                                <p><strong>Category:</strong> Technology</p>
+                                <p><strong>School:</strong> High School A</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Supervisor:</strong> Dr. Jane Smith</p>
+                                <p><strong>Submission Date:</strong> April 10, 2024</p>
+                                <p><strong>Status:</strong> <span class="badge bg-warning">In Progress</span></p>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <strong>Description:</strong>
+                            <p>An AI-powered learning assistant that helps students with personalized study plans and instant doubt clearing using machine learning algorithms.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-8">
+                        <!-- Rubrics and Scoring -->
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Evaluation Rubrics</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="reviewForm">
+                                    <div class="mb-4">
+                                        <label class="form-label"><strong>Innovation (25%)</strong></label>
+                                        <p class="text-muted small">Originality and creativity of the solution</p>
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <input type="range" class="form-range" id="innovationScore" min="1" max="10" value="7">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <output class="form-control-plaintext" for="innovationScore">7/10</output>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label class="form-label"><strong>Technical Excellence (25%)</strong></label>
+                                        <p class="text-muted small">Code quality, implementation, and technical skills</p>
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <input type="range" class="form-range" id="technicalScore" min="1" max="10" value="8">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <output class="form-control-plaintext" for="technicalScore">8/10</output>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label class="form-label"><strong>Design & UX (20%)</strong></label>
+                                        <p class="text-muted small">User interface, user experience, and visual design</p>
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <input type="range" class="form-range" id="designScore" min="1" max="10" value="6">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <output class="form-control-plaintext" for="designScore">6/10</output>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label class="form-label"><strong>Impact & Feasibility (15%)</strong></label>
+                                        <p class="text-muted small">Real-world application and practicality</p>
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <input type="range" class="form-range" id="impactScore" min="1" max="10" value="9">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <output class="form-control-plaintext" for="impactScore">9/10</output>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label class="form-label"><strong>Presentation (15%)</strong></label>
+                                        <p class="text-muted small">Clarity, professionalism, and communication</p>
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <input type="range" class="form-range" id="presentationScore" min="1" max="10" value="7">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <output class="form-control-plaintext" for="presentationScore">7/10</output>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label for="comments" class="form-label"><strong>Comments & Feedback</strong></label>
+                                        <textarea class="form-control" id="comments" rows="4" placeholder="Provide constructive feedback, strengths, and areas for improvement..."></textarea>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <strong>Total Score: <span id="totalScore">74/100</span></strong>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary">Submit Review</button>
+                                    <button type="button" class="btn btn-secondary ms-2" onclick="saveDraft()">Save Draft</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <!-- Project Files -->
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h6 class="mb-0">Project Files</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-2">
+                                    <i class="bi bi-file-earmark-pdf text-danger me-2"></i>
+                                    <a href="#" class="text-decoration-none">Technical Report.pdf</a>
+                                    <small class="text-muted d-block">2.3 MB</small>
+                                </div>
+                                <div class="mb-2">
+                                    <i class="bi bi-file-earmark-code text-success me-2"></i>
+                                    <a href="#" class="text-decoration-none">Source Code.zip</a>
+                                    <small class="text-muted d-block">15.7 MB</small>
+                                </div>
+                                <div class="mb-2">
+                                    <i class="bi bi-file-earmark-image text-primary me-2"></i>
+                                    <a href="#" class="text-decoration-none">Project Images.zip</a>
+                                    <small class="text-muted d-block">8.2 MB</small>
+                                </div>
+                                <div class="mb-2">
+                                    <i class="bi bi-file-earmark-play text-warning me-2"></i>
+                                    <a href="#" class="text-decoration-none">Demo Video.mp4</a>
+                                    <small class="text-muted d-block">45.1 MB</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Quick Actions</h6>
+                            </div>
+                            <div class="card-body">
+                                <button class="btn btn-sm btn-outline-primary w-100 mb-2" onclick="downloadAllFiles()">
+                                    <i class="bi bi-download me-1"></i> Download All Files
+                                </button>
+                                <button class="btn btn-sm btn-outline-info w-100 mb-2" onclick="viewRubrics()">
+                                    <i class="bi bi-eye me-1"></i> View Full Rubrics
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary w-100" onclick="contactTeam()">
+                                    <i class="bi bi-envelope me-1"></i> Contact Team
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal fade" id="confirmModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirm Submission</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="confirmMessage">Are you sure you want to submit this review? You won't be able to make changes after submission.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="confirmBtn">Submit Review</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/script.js"></script>
+    <script>
+        // Update score outputs and total
+        function updateScores() {
+            const scores = ['innovationScore', 'technicalScore', 'designScore', 'impactScore', 'presentationScore'];
+            let total = 0;
+            scores.forEach(id => {
+                const slider = document.getElementById(id);
+                const output = slider.nextElementSibling.querySelector('output');
+                output.textContent = slider.value + '/10';
+                total += parseInt(slider.value);
+            });
+            document.getElementById('totalScore').textContent = total + '/50';
+        }
+
+        // Initialize score updates
+        document.addEventListener('DOMContentLoaded', () => {
+            const sliders = document.querySelectorAll('input[type="range"]');
+            sliders.forEach(slider => {
+                slider.addEventListener('input', updateScores);
+            });
+            updateScores();
+        });
+
+        document.getElementById('reviewForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            window.EduComp.confirmAction('Are you sure you want to submit this review? You won\'t be able to make changes after submission.', () => {
+                window.EduComp.showToast('Review submitted successfully!', 'success');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+            });
+        });
+
+        function saveDraft() {
+            window.EduComp.showToast('Draft saved successfully!', 'info');
+        }
+
+        function downloadAllFiles() {
+            window.EduComp.showToast('Download started...', 'info');
+        }
+
+        function viewRubrics() {
+            window.EduComp.showToast('Full rubrics opened in new tab', 'info');
+        }
+
+        function contactTeam() {
+            window.EduComp.showToast('Contact form opened', 'info');
+        }
+
+        window.EduComp.validateForm('reviewForm');
+    </script>
+</body>
+</html>
